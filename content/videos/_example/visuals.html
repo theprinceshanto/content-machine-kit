@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example video scenes</title>
+<!-- Export: python pipeline/clips.py content/videos/_example
+     --d is when an element starts, in seconds. Keep text inside x 80-940, y 240-1480.
+     brand/brand.css is generated from your brand file by clips.py. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../brand/templates/social/social.css">
+<link rel="stylesheet" href="../../../brand/brand.css">
+<style>
+body { display: block; background: var(--ink); }
+.clip { display: none; }
+.clip.on { display: block; }
+.stage { position: absolute; left: 80px; top: 420px; width: 860px; display: flex; flex-direction: column; gap: 48px; }
+.a { animation: appear .55s cubic-bezier(.2,.7,.2,1) calc(var(--d) * 1s) both; }
+@keyframes appear { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+.big { font-size: 112px; } .mid { font-size: 80px; }
+.box { border: 3px solid var(--soft); padding: 32px 40px; font-size: 48px; }
+.box.hot { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+
+<section class="clip frame tall ink" id="01-cover" data-seconds="4">
+  <div class="stage">
+    <p class="tag a" style="--d:.1">Deep Dive · 01</p>
+    <h1 class="title big a" style="--d:.4">Why checklists<br>beat memory</h1>
+  </div>
+</section>
+
+<section class="clip frame tall" id="02-steps" data-seconds="7">
+  <div class="stage">
+    <p class="tag a" style="--d:.1">Illustrative</p>
+    <div class="box a" style="--d:.6">open the file</div>
+    <div class="box a" style="--d:1.4">make the change</div>
+    <div class="box hot a" style="--d:2.6">save a backup</div>
+    <div class="box a" style="--d:3.6">send it</div>
+  </div>
+</section>
+
+<section class="clip frame tall ink" id="03-end" data-seconds="5">
+  <div class="stage">
+    <h1 class="title mid a" style="--d:.3">Which step is too obvious to write down?</h1>
+  </div>
+</section>
+
+</body>
+</html>

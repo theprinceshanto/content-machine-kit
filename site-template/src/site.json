@@ -1,0 +1,11 @@
+{
+  "title": "Your Name",
+  "description": "Notes, build logs and essays.",
+  "url": "https://example.com",
+  "base": "/",
+  "language": "en",
+  "series": {
+    "deep-dive": "Deep Dive",
+    "build-log": "Build Log"
+  }
+}

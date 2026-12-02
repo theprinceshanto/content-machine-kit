@@ -1,0 +1,42 @@
+---
+import site from '../site.json';
+import { href } from '../lib';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: string;
+}
+const { title, description = site.description, lang = site.language } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · ${site.title}` : site.title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header><a href={href('/')}>{site.title}</a></header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  :root { --text: #14161a; --paper: #fafaf7; --muted: #55554f; --accent: #24509f; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #f2f2ee; --paper: #14161a; --muted: #b8b8b1; --accent: #82a9ee; }
+  }
+  body { margin: 0 auto; max-width: 42rem; padding: 2rem 1.25rem 4rem; background: var(--paper); color: var(--text);
+    font: 1.0625rem/1.6 system-ui, sans-serif; }
+  header { margin-bottom: 3rem; font-weight: 600; }
+  a { color: var(--accent); }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  ul.posts { list-style: none; padding: 0; }
+  ul.posts li { margin-bottom: 2rem; }
+  pre { overflow-x: auto; }
+  img { max-width: 100%; height: auto; }
+</style>

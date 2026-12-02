@@ -1,0 +1,16 @@
+[project]
+name = "content-machine-kit"
+version = "0.1.0"
+description = "One note, one date: publish an article and schedule social posts with an AI agent."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+render = ["playwright>=1.45"]
+video = ["playwright>=1.45", "imageio-ffmpeg>=0.5"]
+
+[tool.content-machine-kit]
+note = "The pipeline runs from a clone; it is not meant to be installed as a package."

@@ -1,0 +1,22 @@
+# Your settings and brand
+config.json
+brand.json
+.clarity
+.claude/settings.local.json
+
+# Your website lives in its own repository
+website/
+
+# Generated
+content/carousels/
+content/videos/*
+!content/videos/_example/
+content/videos/_example/clips/
+content/videos/_example/stills/
+brand/brand.css
+pipeline/.lock
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.astro/

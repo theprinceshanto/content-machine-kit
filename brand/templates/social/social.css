@@ -1,0 +1,42 @@
+/* Shared by the carousel and video templates. One idea, one visual, one accent point, lots of empty space.
+   These are defaults: brand.json overrides the colours and fonts. */
+:root {
+  --ink: #14161A; --paper: #FAFAF7; --surface: #E9E8E3;
+  --accent: #2F66D0; --accent-text: #24509F; --accent-on-ink: #82A9EE;
+  --muted: #4A4A45; --muted-light: #8E8E88; --muted-on-ink: #B8B8B1;
+  --sans: 'Jost', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', Consolas, monospace;
+}
+html, body { margin: 0; background: transparent; }
+body { font-family: var(--sans); display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+
+.frame { position: relative; box-sizing: border-box; overflow: hidden; flex: none; width: 1080px; background: var(--paper); color: var(--ink); --base: var(--ink); --soft: var(--muted); --highlight: var(--accent-text); }
+.frame.ink { background: var(--ink); color: var(--paper); --base: var(--paper); --soft: var(--muted-on-ink); --highlight: var(--accent-on-ink); }
+.frame.surface { background: var(--surface); }
+.tall { height: 1920px; }
+.post { height: 1350px; padding: 96px 96px 80px; display: flex; flex-direction: column; }
+.clear { background: transparent; }
+
+.tag { font-family: var(--mono); font-size: 28px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); margin: 0; }
+.title { font-weight: 500; letter-spacing: -0.02em; line-height: 1.04; margin: 0; text-wrap: balance; }
+.xl { font-size: 128px; } .l { font-size: 96px; } .m { font-size: 72px; }
+.text { font-size: 40px; line-height: 1.4; color: var(--soft); margin: 0; max-width: 840px; }
+.mono { font-family: var(--mono); }
+.highlight { color: var(--highlight); }
+
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+.foot { display: flex; align-items: center; justify-content: space-between; }
+.sig { display: flex; align-items: center; gap: 14px; font-weight: 500; font-size: 40px; letter-spacing: -0.02em; }
+.sig svg { width: 52px; height: 52px; }
+.count, .source { font-family: var(--mono); font-size: 26px; color: var(--soft); }
+.mark .accent { fill: var(--accent); }
+.mark .base { fill: var(--base); }
+
+.figure { width: 100%; height: auto; display: block; font-family: var(--mono); }
+.figure .axis { fill: none; stroke: currentColor; stroke-width: 3; }
+.figure .curve { fill: none; stroke: currentColor; stroke-width: 5; }
+.figure .point { fill: var(--accent); }
+.figure text { fill: var(--soft); font-size: 28px; }
+
+@page { size: 1080px 1350px; margin: 0; }
+@media print { body { gap: 0; } .post { break-after: page; } }

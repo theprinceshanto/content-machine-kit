@@ -1,0 +1,31 @@
+{
+  "name": "Your Name",
+  "signature": "yourname",
+  "language": "en",
+  "mark": "brand/mark.svg",
+  "colours": {
+    "ink": "#14161A",
+    "paper": "#FAFAF7",
+    "surface": "#E9E8E3",
+    "accent": "#2F66D0",
+    "accent_text": "#24509F",
+    "accent_on_ink": "#82A9EE",
+    "muted": "#4A4A45",
+    "muted_light": "#8E8E88",
+    "muted_on_ink": "#B8B8B1"
+  },
+  "fonts": {
+    "sans": "Jost",
+    "mono": "JetBrains Mono",
+    "stylesheet": "https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+  },
+  "series": {
+    "deep-dive": { "label": "Deep Dive", "code": "DD", "cover": "ink", "category": "" },
+    "build-log": { "label": "Build Log", "code": "BL", "cover": "surface", "category": "" },
+    "standalone": { "label": "", "code": "SA", "cover": "ink", "category": "" }
+  },
+  "types": ["note", "log", "essay"],
+  "picture_label": "Picture it",
+  "closing_line": "Back to work.",
+  "link_text": "Full article: {url}"
+}

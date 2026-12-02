@@ -1,0 +1,28 @@
+{
+  "vault": "vault-template",
+  "website": "website",
+  "content_dir": "src/content/writing",
+  "url_path": "writing",
+  "build": "npm run build",
+  "browser": "",
+  "site_url": "https://example.com",
+  "mode": "draft",
+  "grace_days": 2,
+  "stray_days": 14,
+  "per_day": 1,
+  "max_per_day": 5,
+  "first_comment": ["linkedin"],
+  "schedule_note": "Times are UTC. The first time of each channel is its best one. One post per channel per day by default, never more than max_per_day. These are starting points: change them to suit your audience.",
+  "schedule": {
+    "linkedin": { "days": [0, 1, 2, 3, 4], "times": ["16:00", "15:00", "17:00", "18:00", "14:00"] },
+    "instagram": { "times": ["14:00", "22:00", "12:00", "18:00", "20:00"] },
+    "threads": { "times": ["13:00", "12:00", "14:00", "11:00", "15:00"] },
+    "x": { "times": ["15:00", "14:00", "16:00", "17:00", "13:00"] }
+  },
+  "channels": {
+    "linkedin": "REPLACE_WITH_BUFFER_CHANNEL_ID",
+    "instagram": "REPLACE_WITH_BUFFER_CHANNEL_ID",
+    "threads": "REPLACE_WITH_BUFFER_CHANNEL_ID",
+    "x": "REPLACE_WITH_BUFFER_CHANNEL_ID"
+  }
+}

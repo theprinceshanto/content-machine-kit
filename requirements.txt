@@ -1,0 +1,4 @@
+# Needed to render carousels. Tests and dry runs with PIPELINE_RENDER=0 need nothing.
+playwright>=1.45
+# Only for make-visuals, if ffmpeg is not already on your PATH.
+imageio-ffmpeg>=0.5
