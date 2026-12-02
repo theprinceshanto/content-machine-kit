@@ -410,7 +410,7 @@ class PublishTest(unittest.TestCase):
         self.assertIn("Ελληνικά", content.read(script))
 
 
-    # ----- safe first run, and setups without a project tool -----
+    # ----- safe first run and setup -----
     def snapshot(self):
         return {p.name: p.read_bytes() for p in self.vault.glob("*.md")}, self.remote_files()
 
@@ -461,13 +461,17 @@ class PublishTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("repository of its own", report["problems"][0]["reason"])
 
-    def test_plain_log_and_task_notes(self):
-        self.run_cli("log", "Published a")
-        self.run_cli("log", "Published b")
-        self.assertIn("- 2026-12-05: Published a\n- 2026-12-05: Published b\n", content.read(self.vault / "Content log.md"))
-        self.assertTrue(self.run_cli("task", "Fix the date")[1]["added"])
-        self.assertFalse(self.run_cli("task", "Fix the date")[1]["added"])
-        self.assertEqual(content.read(self.vault / "Content tasks.md").count("- [ ] Fix the date"), 1)
+    def test_check_lists_what_is_missing(self):
+        code, report = self.run_cli("check")
+        self.assertEqual(code, 1)
+        found = {item["check"]: item["ok"] for item in report["checks"]}
+        self.assertTrue(found["the vault folder exists"])
+        self.assertFalse(found["the Clarity plugin is set up in the vault"])
+        plugin = self.vault / ".obsidian/plugins/clarity"
+        plugin.mkdir(parents=True)
+        (plugin / "mcp-server.js").write_text("x")
+        found = {item["check"]: item["ok"] for item in self.run_cli("check")[1]["checks"]}
+        self.assertTrue(found["the Clarity plugin is set up in the vault"])
 
     def test_carousel_uses_the_brand_file(self):
         content.BRAND["signature"], content.BRAND["colours"]["accent"] = "somebody", "#123456"

@@ -17,14 +17,16 @@ Claude, Codex and any other agent follow this file. `CLAUDE.md` only imports it,
 | Mark and slide styles | `brand/` |
 | Finished carousels and video clips, one folder per post (generated) | `content/carousels/<slug>/`, `content/videos/<slug>/` |
 
-"The vault" is the folder named by `vault` in the config: an Obsidian vault, or any folder of Markdown notes. Notes are read from its top level only.
+"The vault" is the Obsidian vault named by `vault` in the config. Notes are read from its top level only.
 
-## Project tool: Clarity is optional
+## Clarity
 
-Some steps below say **log**, **add a task** or **link an output**.
+The kit runs on [Clarity](https://github.com/theprinceshanto/obsidian-clarity), which connects your agent to the vault.
 
-- **If the Clarity connector is available** and the folder is linked to a project: log with `add_research_entry`, add tasks with `add_task`, link notes with `link_output`.
-- **Otherwise:** log with `python pipeline/content.py log "<text>"` (vault note `Content log`), add tasks with `python pipeline/content.py task "<text>"` (vault note `Content tasks`; an identical open task is not repeated), and skip linking outputs.
+- Start with `current_project` (full path of this folder). If the folder is not linked, say so and ask which project to link.
+- Read and write vault notes with Clarity's tools (`search_notes`, `read_note`, `write_note`, `replace_in_note`). Keep new notes at the top level of the vault.
+- **Log** with `add_research_entry`, **add a task** with `add_task`, **link an output** with `link_output`.
+- If the Clarity tools are missing, stop and point the user to `docs/setup.md`.
 
 ## Content workflow
 
@@ -83,7 +85,7 @@ When the user types `convert-scripts`, `publish-due`, `post-due` or `make-visual
    - Under `## Checks`, add one `- [ ] ...` line for each doubtful claim or judgement the user must make. Publishing is blocked until each is ticked. Write `None.` if there are none.
 5. Run `python pipeline/content.py preview "<web note>"` and look at the slide images. Fix errors and overcrowded slides.
 6. Run `python pipeline/content.py mark-converted "<script note>" "<web note>"`.
-7. Link the web note as a project output (if Clarity is available) and log it. Tell the user what to review.
+7. Link the web note as a project output and log it. Tell the user what to review.
 
 ```markdown
 ---

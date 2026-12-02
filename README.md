@@ -6,7 +6,11 @@ Write one note. Set one date. Your AI agent turns the note into a web article, a
 - **One rulebook.** `AGENTS.md` is read by Claude Code and Codex alike.
 - **Rules live in code.** Unticked fact checks, crowded slides, failed builds and unsaved website changes all stop publishing.
 - **Draft by default.** Posts are saved as Buffer drafts until you switch `mode` to `live`.
-- **Plain Markdown.** Obsidian, or any folder of Markdown notes. The Clarity connector is optional.
+- **Plain Markdown in your own vault.** [Clarity](https://github.com/theprinceshanto/obsidian-clarity), a free Obsidian plugin, connects Claude Code or Codex to it.
+
+## What you need
+
+Obsidian with the Clarity plugin, Claude Code or Codex, Python, Node.js, git, a GitHub account and a Buffer account. Versions are in [docs/setup.md](docs/setup.md).
 
 ## How it works
 
@@ -32,7 +36,7 @@ pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
-Then follow [docs/setup.md](docs/setup.md).
+Then follow [docs/setup.md](docs/setup.md). `python pipeline/content.py check` tells you what is still missing.
 
 ## What is in the repository
 

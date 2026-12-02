@@ -7,7 +7,7 @@ Plan for an afternoon. You need:
 | Python 3.10+ and git | The pipeline |
 | Node 22.23.4 or newer, and npm | The website (Astro requires it) |
 | A GitHub account and the `gh` CLI | Hosting on GitHub Pages and checking deploys |
-| Obsidian, or any Markdown editor | Your notes |
+| Obsidian with the [Clarity](https://github.com/theprinceshanto/obsidian-clarity) plugin | Your notes, and the agent's connection to them |
 | Claude Code or Codex | The agent that runs the commands |
 | A Buffer account with your channels connected, and Buffer's connector (MCP) in your agent | Social posts |
 
@@ -22,11 +22,19 @@ python pipeline/content.py dry-run "Web - DD 01 - Why checklists beat memory"
 
 To use an installed browser instead of Playwright's Chromium, set `"browser": "msedge"` or `"chrome"` in the config. Rendering downloads the fonts named in the brand file, so it needs the internet.
 
-## 2. Your notes
+## 2. Your notes and Clarity
 
-Copy the files in `vault-template/` to the **top level** of your vault (subfolders are not read). Fill in `Brand guide` and `Visual direction`. Keep or delete the two sample notes.
+1. Install Clarity in Obsidian: add the BRAT plugin, choose "Add beta plugin" and enter `theprinceshanto/obsidian-clarity`. Enable **Clarity**.
+2. Run **Clarity: Create Clarity folders** from the command palette.
+3. Connect your agent: in **Settings → Clarity → AI access**, copy the command for your tool and run it once in a terminal. It looks like this:
 
-Open your agent in the kit folder. It needs read and write access to the vault folder.
+```
+claude mcp add --scope user clarity -- node "<vault>/.obsidian/plugins/clarity/mcp-server.js"
+codex mcp add clarity -- node "<vault>/.obsidian/plugins/clarity/mcp-server.js"
+```
+
+4. Copy the files in `vault-template/` to the **top level** of your vault (subfolders are not read). Fill in `Brand guide` and `Visual direction`. Keep or delete the two sample notes.
+5. Open your agent in the kit folder and say: `Create a Clarity project called Content and link this folder to it.`
 
 ## 3. Your settings
 
@@ -87,6 +95,8 @@ Another static host works if it builds on push from `main` and serves `public/`.
 
 ## 5. First real run
 
+Run `python pipeline/content.py check` and fix whatever it lists.
+
 1. Write a script note, then run `/convert-scripts` (Claude Code) or `convert-scripts` (Codex).
 2. Review the web note, tick the checks and set `publish:` to today.
 3. Check first: `python pipeline/content.py publish-due --dry-run` and `python pipeline/content.py post-prepare --dry-run`.
@@ -104,11 +114,7 @@ Use **one** scheduler only.
 
 Run it by hand once first, so permission prompts are settled.
 
-## 7. Clarity (optional)
-
-With the Clarity connector, agents log to your project, create tasks and link outputs. Without it, they write to the notes `Content log` and `Content tasks`.
-
-## 8. Video scenes (optional)
+## 7. Video scenes (optional)
 
 ```
 python pipeline/clips.py content/videos/_example

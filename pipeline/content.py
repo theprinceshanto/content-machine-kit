@@ -11,8 +11,7 @@ that changes the website goes through here.
     python pipeline/content.py task-done "<web note>"
     python pipeline/content.py rebuild-all           re-render every carousel (after changing the look)
     python pipeline/content.py dry-run "<web note>"     show what publishing and posting would do; no Buffer, no website
-    python pipeline/content.py log "<text>"             add a dated line to the vault note `Content log`
-    python pipeline/content.py task "<text>"            add an open task to the vault note `Content tasks`
+    python pipeline/content.py check                    verify the setup: tools, settings, vault, Clarity, website
     python pipeline/content.py post-prepare [--dry-run] put due carousels online, list posts for Buffer
     python pipeline/content.py post-record "<web note>" linkedin=<id> instagram=<id>
     python pipeline/content.py post-plan "<web note>"   choose posting times for posts that already exist
@@ -26,6 +25,7 @@ Every command prints JSON. Exit code 0 = no problems, 1 = something needs attent
 import argparse
 import datetime as dt
 import html
+import importlib.util
 import json
 import os
 import re
@@ -45,7 +45,6 @@ CONFIG = Path(os.environ.get("PIPELINE_CONFIG", ROOT / "config.json"))
 CONFIG_EXAMPLE = ROOT / "config.example.json"
 BRAND_FILE = Path(os.environ.get("PIPELINE_BRAND", ROOT / "brand.json"))
 BRAND_EXAMPLE = ROOT / "brand.example.json"
-LOG_NOTE, TASK_NOTE = "Content log", "Content tasks"
 
 
 def load_json(path, fallback):
@@ -757,33 +756,28 @@ def dry_run_note(note, report):
     report["would_post"] = [as_preview(path, entry, cfg)]
 
 
-# ---------- plain log and task notes, for setups without a project tool ----------
-def one_line(text):
-    cleaned = " ".join(text.split())
-    if not cleaned:
-        raise Problem("The text is empty.")
-    return cleaned
-
-
-def append_line(name, line):
-    path = VAULT / f"{name}.md"
-    text = read(path) if path.is_file() else f"# {name}\n\n"
-    gap = "" if text.endswith("\n\n") else "" if text.endswith("\n") else "\n"
-    path.write_text(text + gap + line + "\n", encoding="utf-8", newline="\n")
-
-
-def add_log(text):
-    append_line(LOG_NOTE, f"- {today().isoformat()}: {one_line(text)}")
-
-
-def add_task(text):
-    """Add an open task unless the same one is already open."""
-    line = f"- [ ] {one_line(text)}"
-    path = VAULT / f"{TASK_NOTE}.md"
-    if path.is_file() and line in read(path).split("\n"):
-        return False
-    append_line(TASK_NOTE, line)
-    return True
+# ---------- setup check ----------
+def check_setup(report):
+    """One line per prerequisite; anything missing is also listed under `problems`."""
+    cfg = config()
+    channels = cfg["channels"]
+    items = [
+        ("git is installed", shutil.which("git"), "install git"),
+        ("Node.js and npm are installed", shutil.which("node") and shutil.which("npm"), "install Node.js"),
+        ("the carousel renderer is installed", importlib.util.find_spec("playwright"),
+         "pip install -r requirements.txt, then python -m playwright install chromium"),
+        ("config.json exists", CONFIG.is_file(), "copy config.example.json to config.json"),
+        ("brand.json exists", BRAND_FILE.is_file(), "copy brand.example.json to brand.json"),
+        ("the vault folder exists", VAULT.is_dir(), "set `vault` in config.json to your Obsidian vault"),
+        ("the Clarity plugin is set up in the vault", (VAULT / ".obsidian/plugins/clarity/mcp-server.js").is_file(),
+         "install and enable Clarity in Obsidian (docs/setup.md, step 2)"),
+        ("this folder is linked to Clarity", (ROOT / ".clarity").is_file(), "ask your agent to link this folder"),
+        ("the website has its own git repository", (WEBSITE / ".git").exists(), "docs/setup.md, step 4"),
+        ("Buffer channel ids are filled in",
+         channels and not any(str(v).startswith("REPLACE") for v in channels.values()), "set `channels` in config.json"),
+    ]
+    report["checks"] = [{"check": name, "ok": bool(ok)} for name, ok, _ in items]
+    report["problems"] += [{"note": None, "reason": f"{name}: no. Fix: {fix}"} for name, ok, fix in items if not ok]
 
 
 def post_prepare(report, dry_run):
@@ -992,15 +986,16 @@ def main(argv=None):
     sub.add_parser("publish-due").add_argument("--dry-run", action="store_true")
     sub.add_parser("task-done").add_argument("note")
     sub.add_parser("dry-run").add_argument("note")
-    sub.add_parser("log").add_argument("text")
-    sub.add_parser("task").add_argument("text")
+    sub.add_parser("check")
     args = parser.parse_args(argv)
 
     report = {"command": args.command, "today": today().isoformat(), "problems": []}
     try:
-        if not VAULT.is_dir():
+        if args.command != "check" and not VAULT.is_dir():
             raise Problem(f"Vault not found: {VAULT}")
-        if args.command == "list-new":
+        if args.command == "check":
+            check_setup(report)
+        elif args.command == "list-new":
             report["scripts"] = []
             for path, props, _ in notes():
                 if props.get("status") == "new" and props.get("kind") != "web":
@@ -1044,10 +1039,6 @@ def main(argv=None):
             post_cleanup(report, data, args.dry_run)
         elif args.command == "dry-run":
             dry_run_note(args.note, report)
-        elif args.command == "log":
-            add_log(args.text)
-        elif args.command == "task":
-            report["added"] = add_task(args.text)
         elif args.command == "task-done":
             set_prop(find_note(args.note), "task", "added")
     except Exception as error:

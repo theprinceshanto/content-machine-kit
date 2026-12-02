@@ -36,8 +36,4 @@ flowchart TD
 - Drafts stay in your vault. Your website repository is probably public.
 - Run one daily scheduler only.
 
-## Notes the kit may create
-
-Without the Clarity connector, agents write their log to [[Content log]] and tasks to [[Content tasks]].
-
 See also [[Property reference]], [[Brand guide]], [[Visual direction]].
